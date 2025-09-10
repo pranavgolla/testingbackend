@@ -1,0 +1,78 @@
+Admin
+
+| **Full URL**                                | **Method** | **Example Request Body / URL Params**                                                         |
+| ------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------- |
+| `http://localhost:5000/api/admin/register`  | `POST`     | `json { "name": "User", "email": "User@gmail.com", "password": "User@123" } `       |
+| `http://localhost:5000/api/admin/login`     | `POST`     | `json { "email": "admin@example.com", "password": "Admin@123" } `                             |
+| `http://localhost:5000/api/admin/`          | `GET`      | Returns all admins. No body required.                                                         |
+| `http://localhost:5000/api/admin/<adminId>` | `GET`      | Replace `<adminId>` with actual MongoDB ID.<br>Example: `/api/admin/66a4bc58e3b5f729dc1e7c11` |
+| `http://localhost:5000/api/admin/<adminId>` | `PUT`      | Replace `<adminId>` with ID.<br>Body example: `json { "name": "Updated Admin Name" } `        |
+| `http://localhost:5000/api/admin/<adminId>` | `DELETE`   | Replace `<adminId>` with ID. No body required.                                                |
+
+Student
+
+| **Full URL**                                            | **Method** | **Example Request Body / URL Params**                                                                  |
+| ------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------ |
+| `http://localhost:5000/api/student/student/register`    | `POST`     | `json { "name": "John Doe", "email": "john@example.com", "password": "StrongPass123" } `               |
+| `http://localhost:5000/api/student/student/login`       | `POST`     | `json { "email": "john@example.com", "password": "StrongPass123" } `                                   |
+| `http://localhost:5000/api/student/students`            | `GET`      | No request body needed — returns all students                                                          |
+| `http://localhost:5000/api/student/student/<studentId>` | `GET`      | Example: `/api/student/student/66a4c3f2e3b5f729dc1f7c88`                                               |
+| `http://localhost:5000/api/student/student/<studentId>` | `PUT`      | Example: `/api/student/student/66a4c3f2e3b5f729dc1f7c88` <br> Body: `json { "name": "Updated Name" } ` |
+| `http://localhost:5000/api/student/student/<studentId>` | `DELETE`   | No body required                                                                                       |
+
+
+Student Test
+
+| **Full URL**                                                       | **Method** | **Purpose**                      | **Example Request Body / Notes**                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------ | ---------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `http://localhost:5000/api/student-tests/student/tests/:id/submit` | `POST`     | Submit a test (only once)        | Replace `:id` with `testSeriesId`<br>Example: `/student/tests/64fdc82c9a73c28a6dc23bb5/submit`<br><br>**Request Body:**<br>`json { "studentId": "66a4c3f2e3b5f729dc1f7c88", "answers": [ { "questionId": "66a4c41ee3b5f729dc1f7d99", "selectedAnswer": "Paris" }, { "questionId": "66a4c41ee3b5f729dc1f7d9a", "selectedAnswer": "4" } ] }` |
+| `http://localhost:5000/api/student-tests/student/tests/:id/result` | `POST`     | View result for a submitted test | Replace `:id` with `testSeriesId`<br>Example: `/student/tests/64fdc82c9a73c28a6dc23bb5/result`<br><br>**Request Body:**<br>`json { "studentId": "66a4c3f2e3b5f729dc1f7c88" }` *(You may pass via token in production)*                                                                                                                     |
+
+Admin Analytics
+
+| **Full URL**                                                                 | **Method** | **Purpose**                          | **Example Request / Notes**                                                                 |
+| ---------------------------------------------------------------------------- | ---------- | ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `http://localhost:5000/api/student-tests/analytics/test/:id/stats`           | `GET`      | Get count of attempted/non-attempted | Returns: `{ attempted: Number, notAttempted: Number }`<br>Replace `:id` with `testSeriesId` |
+| `http://localhost:5000/api/student-tests/analytics/test/:id/results`         | `GET`      | Get all results for a test           | Supports sorting/filtering by score, etc.                                                   |
+| `http://localhost:5000/api/student-tests/analytics/subject/:subject/results` | `GET`      | Get results by subject               | Replace `:subject` with subject string (e.g., `Math`)                                       |
+| `http://localhost:5000/api/student-tests/analytics/test/:id/averages`        | `GET`      | Get test averages & stats            | Returns: average score, max, min, count, percentage distributions, etc.                     |
+
+
+Question
+| **Full URL**                                                                       | **Method** | **Example Data (Request Body / Params)**                                                                                                                                                   |
+| ---------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `http://localhost:5000/api/questions/question`                                       | `POST`     | `json { "testSeriesId": "64fdb76c9a73c28a6dc23aa1", "questionText": "What is the capital of France?", "options": ["Paris", "London", "Berlin", "Madrid"], "correctAnswer": "Paris" } `     |
+| `http://localhost:5000/api/questions/test-series/64fdb76c9a73c28a6dc23aa1/questions` | `POST`     | `json [ { "questionText": "2 + 2 = ?", "options": ["3", "4", "5"], "correctAnswer": "4" }, { "questionText": "Sun rises from?", "options": ["East", "West"], "correctAnswer": "East" } ] ` |
+| `http://localhost:5000/api/questions/test-series/64fdb76c9a73c28a6dc23aa1/questions` | `GET`      | No body required                                                                                                                                                                           |
+| `http://localhost:5000/api/questions/question/66a3fcf6c4c2c042e9b85be2`              | `GET`      | No body required                                                                                                                                                                           |
+| `http://localhost:5000/api/questions/question/66a3fcf6c4c2c042e9b85be2`              | `DELETE`   | No body required                                                                                                                                                                           |
+
+
+
+TestSeries
+
+
+| **Full URL**                                               | **Method** | **Purpose**                              | **Example Request Body / Notes**                                                                                                                                                               |
+| ---------------------------------------------------------- | ---------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `http://localhost:5000/api/test-series/test-series`        | `POST`     | Create a new test series                 | `json { "title": "Math Mock Test", "subject": "Mathematics", "description": "Basic math practice test", "durationInMinutes": 30, "isActive": true, "createdBy": "66a4b3f8a2f7c6215cbadbee" } ` |
+| `http://localhost:5000/api/test-series/test-series`        | `GET`      | Get **all test series** (admin use)      | No body required                                                                                                                                                                               |
+| `http://localhost:5000/api/test-series/test-series/active` | `GET`      | Get **active test series** (student use) | No body required                                                                                                                                                                               |
+| `http://localhost:5000/api/test-series/test-series/:id`    | `GET`      | Get a specific test series by ID         | Replace `:id` with actual test ID <br> Example: `/test-series/66a4dcb8e3b5f729dc1f80ff`                                                                                                        |
+| `http://localhost:5000/api/test-series/test-series/:id`    | `PUT`      | Update a test series by ID               | `json { "title": "Updated Test Title", "isActive": false } `                                                                                                                                   |
+| `http://localhost:5000/api/test-series/test-series/:id`    | `DELETE`   | Delete a test series by ID               | Replace `:id` with actual ID; no body required                                                                                                                                                 |
+
+
+
+
+
+| **Full URL**                                                                             | **Method** | **Purpose**                        | **Example Request Body / Notes**                                                                                                                                                                                                                                                |
+| ---------------------------------------------------------------------                    | ---------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `http://localhost:5000/api/student-tests/student/tests/:id/submit`                       | `POST`     | Submit a test (only once)          | Replace `:id` with `testSeriesId` <br><br>**Request Body:**<br>`json { "studentId": "66a4c3f2e3b5f729dc1f7c88", "answers": [ { "questionId": "66a4c41ee3b5f729dc1f7d99", "selectedAnswer": "Paris" }, { "questionId": "66a4c41ee3b5f729dc1f7d9a", "selectedAnswer": "4" } ] } ` |
+| `http://localhost:5000/api/student-tests/student/tests/${studentId}/${testId}/result`    | `GET`      | View result of submitted test      |                                                                                                                                                                                                                                                                                 |
+
+
+
+| `http://localhost:5000/api/student-tests/stats/attempts/:id`          | `GET`      | Get attempt stats for a test       | Replace `:id` with `testSeriesId`<br>**No body needed**<br>Returns count of attempted, not attempted, total students, and notAttemptedStudentIds                                                                                                                                |
+| `http://localhost:5000/api/student-tests/results/by-test/:id`         | `GET`      | Get all results for one test       | Replace `:id` with `testSeriesId`<br>Returns list of all student results (scores, etc.)                                                                                                                                                                                         |
+| `http://localhost:5000/api/student-tests/results/by-subject/:subject` | `GET`      | Get results filtered by subject    | Replace `:subject` with a subject like `"Math"`                                                                                                                                                                                                                                 |
+| `http://localhost:5000/api/student-tests/averages`                    | `GET`      | Get average stats across all tests | No body required. Returns average score, average percentage, etc. across test series.                                                                                                                                                                                           |
